@@ -11,7 +11,7 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 - **SHIFT+LIFT** can keep the clips of the loop: DROP puts each one back in its place.
 - **OVERDUB DROP** can mix what you drop with what is already on the tape.
 
-It replaces [shift-lifting](https://github.com/Reverdy-Carrasco/shift-lifting), whose two options it includes. The TAPE TRICKS setting of versions 30 to 33 is now a pack of its own, [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks).
+It replaces the former shift-lifting pack, whose two options it includes. The TAPE TRICKS setting of versions 30 to 33 is now a pack of its own, [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks).
 
 ## Settings
 
@@ -72,7 +72,7 @@ Not checked: running alongside other packs that change the tape.
 
 ## How it works
 
-See [`docs/how-it-works.md`](docs/how-it-works.md).
+See [`docs/how-it-works.md`](docs/how-it-works.md). The research notes of shift-lifting are in [`docs/shift-lifting/`](docs/shift-lifting/README.md).
 
 ## Build
 
