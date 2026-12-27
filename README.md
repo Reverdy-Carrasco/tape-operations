@@ -2,6 +2,12 @@
 
 An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): a set of options for the tape. **By default, everything works as stock**: you turn on what you want.
 
+| By default: as stock | With the options on |
+|---|---|
+| ![TAPE OPERATIONS menu by default: SHIFT+LIFT STOCK, OVERDUB DROP OFF, TAPE TRICKS STOCK](docs/images/menu-default.png) | ![TAPE OPERATIONS menu with options on: SHIFT+LIFT CLIPS, OVERDUB DROP ON, TAPE TRICKS IN TIME](docs/images/menu-options-on.png) |
+
+*The menu of version 33, captured in the op1emu emulator.*
+
 - **SHIFT+LIFT** can keep the clips of the loop: DROP puts each one back in its place.
 - **OVERDUB DROP** can mix what you drop with what is already on the tape.
 - **TAPE TRICKS** lets you choose where the tape resumes after break, reverse and chop.
