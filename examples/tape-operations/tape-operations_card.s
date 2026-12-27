@@ -21,7 +21,7 @@ op1f_card_tape_operations_level:
 .global op1f_card_tape_operations
 .type op1f_card_tape_operations, STT_OBJECT
 op1f_card_tape_operations:
-    .long 0x44524143, 64, 6, 33
+    .long 0x44524143, 64, 6, 34
     .ascii "tape operations"
     .fill 1, 1, 0
     .long 0
@@ -47,7 +47,7 @@ op1f_card_tape_operations_ask_0:
     .long 0
     .long 0
     .long 0
-    .long 3
+    .long 2
     .ascii "SHIFT+LIFT"
     .fill 6, 1, 0
     .long 513
@@ -72,19 +72,5 @@ op1f_card_tape_operations_ask_0:
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
-    .ascii "TAPE TRICKS"
-    .fill 5, 1, 0
-    .long 769
-    .ascii "STOCK"
-    .fill 3, 1, 0
-    .ascii "IN TIME"
-    .fill 1, 1, 0
-    .ascii "FREE"
-    .fill 4, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 420, 1, 0
+    .fill 504, 1, 0
 .size op1f_card_tape_operations_ask_0, .-op1f_card_tape_operations_ask_0

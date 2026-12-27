@@ -1,13 +1,11 @@
 {
   "name": "tape operations",
-  "version": 33,
+  "version": 34,
   "interface": 1,
   "build": "build_r6_tape_operations",
   "sources": [
     "examples/tape-operations/clips.s",
     "examples/tape-operations/clips.cpp",
-    "examples/tape-operations/tricks.s",
-    "examples/tape-operations/tricks.cpp",
     "examples/tape-operations/tape-operations_card.s",
     "examples/tape-operations/tape-operations_table.s"
   ],
@@ -45,16 +43,6 @@
             "name": "OVERDUB DROP",
             "choices": null,
             "first": false,
-            "category": "packs"
-          },
-          {
-            "name": "TAPE TRICKS",
-            "choices": [
-              "STOCK",
-              "IN TIME",
-              "FREE"
-            ],
-            "first": 0,
             "category": "packs"
           }
         ]

@@ -15,13 +15,6 @@ op1f_boot_table:
     .long 0x00000012, 0x8f00abc6, op1f_sl_drop_one, 0x0c2b14ee, 0    /* Pose la piste clip par clip. */
     .long 0x00000012, 0x8f02110e, op1f_sl_read, 0xf74639c3, 0    /* Lit au decalage du clip. */
     .long 0x00000012, 0x8f020eb6, op1f_sl_read_mix, 0xf74639c3, 0    /* Lit au decalage du clip et fond les bords du son ajoute. */
-    .long 0x00000011, 0x11a08110, op1f_tt_block, 0x11e7d681, 0    /* Fait avancer la position dans le temps, puis donne la vitesse. */
-    .long 0x00000012, 0x8c0c1b0c, op1f_tt_break_down, 0x6c6d80a2, 0    /* Note aussi l'appui. */
-    .long 0x00000012, 0x8c0c1fe0, op1f_tt_break_up, 0x8263e18e, 0    /* Choisit la position selon le reglage. */
-    .long 0x00000012, 0x8c0c3a18, op1f_tt_reverse_down, 0x4aba374a, 0    /* Note l'appui avant le changement de sens. */
-    .long 0x00000012, 0x8c0c3ab4, op1f_tt_reverse_up, 0x2eb755a0, 0    /* Fait l'appel, puis reprend dans le temps. */
-    .long 0x00000012, 0x8c0c201a, op1f_tt_chop_down, 0x969f2054, 0    /* Note l'appui, puis ecrit l'octet. */
-    .long 0x00000012, 0x8c0c1ada, op1f_tt_chop_up, 0xc0c587d2, 0    /* Ecrit l'octet, puis reprend dans le temps. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

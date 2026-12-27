@@ -4,15 +4,14 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 
 | By default: as stock | With the options on |
 |---|---|
-| ![TAPE OPERATIONS menu by default: SHIFT+LIFT STOCK, OVERDUB DROP OFF, TAPE TRICKS STOCK](docs/images/menu-default.png) | ![TAPE OPERATIONS menu with options on: SHIFT+LIFT CLIPS, OVERDUB DROP ON, TAPE TRICKS IN TIME](docs/images/menu-options-on.png) |
+| ![TAPE OPERATIONS menu by default: SHIFT+LIFT STOCK, OVERDUB DROP OFF](docs/images/menu-default.png) | ![TAPE OPERATIONS menu with options on: SHIFT+LIFT CLIPS, OVERDUB DROP ON](docs/images/menu-options-on.png) |
 
-*The menu of version 33, captured in the op1emu emulator.*
+*The menu of version 34, captured in the op1emu emulator.*
 
 - **SHIFT+LIFT** can keep the clips of the loop: DROP puts each one back in its place.
 - **OVERDUB DROP** can mix what you drop with what is already on the tape.
-- **TAPE TRICKS** lets you choose where the tape resumes after break, reverse and chop.
 
-It replaces [shift-lifting](https://github.com/Reverdy-Carrasco/shift-lifting), whose two options it includes.
+It replaces [shift-lifting](https://github.com/Reverdy-Carrasco/shift-lifting), whose two options it includes. The TAPE TRICKS setting of versions 30 to 33 is now a pack of its own, [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks).
 
 ## Settings
 
@@ -22,7 +21,6 @@ SHIFT + COM, then T1, PACKS, TAPE OPERATIONS. Settings are kept after a restart.
 |---|---|---|
 | **SHIFT+LIFT** | STOCK (as stock) | CLIPS |
 | **OVERDUB DROP** | OFF (as stock) | ON |
-| **TAPE TRICKS** | STOCK (as stock) | IN TIME, FREE |
 
 ### SHIFT+LIFT
 
@@ -43,25 +41,6 @@ With CLIPS:
 
 With ON, volumes are not reduced: two loud sounds can clip, as with SHIFT+DROP. The dropped clip stays a separate clip holding both sounds, on its own track.
 
-### TAPE TRICKS
-
-Where the tape resumes when you release number keys 4 (break), 5 (reverse) and 6 (chop) during playback:
-
-| | Break | Reverse | Chop |
-|---|---|---|---|
-| **STOCK** (default) | As stock: in time | As stock: where reverse took the head | As stock: near where you pressed, once the current repeat ends |
-| **IN TIME** | In time | In time | In time, at once |
-| **FREE** | Where the head is, after its inertia or a move with the blue knob | As stock | As stock |
-
-"In time" means where the tape would be if you had not touched it, loop included.
-
-In IN TIME, you can also use the arrows (rewind and forward) while holding a trick. The tape still speeds up gradually. Once every key is released, it resumes in time and at normal speed.
-
-- With several keys held, the tape resumes when the last one is released.
-- If an arrow was pressed first, time counts from where the head is when the trick key goes down.
-- STOP while holding a trick cancels the return.
-- With the tape stopped or recording, the three keys work as stock, whatever the setting.
-
 ## Install
 
 The pack needs open-field's base 32 or later (`base.pack`).
@@ -69,27 +48,25 @@ The pack needs open-field's base 32 or later (`base.pack`).
 1. Remove `shift-lifting` and any older `tape-operations` pack from `user/pk/`. `shift-lifting` changes the same places of the firmware.
 2. Copy [`out/tape-operations.pack`](out/tape-operations.pack) into `user/pk/`.
 3. Restart the unit.
-4. Coming from version 32: check the settings. The choices of SHIFT+LIFT changed order, so a saved choice is reversed.
+4. For break, reverse and chop, add [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks) and choose its settings: the former TAPE TRICKS setting is not carried over.
+5. Coming from version 32 or earlier: check the settings. The choices of SHIFT+LIFT changed order, so a saved choice is reversed.
 
 If the unit does not start, hold `Help` at boot to disable all packs, then delete the file.
 
 ## State
 
-**Version 33, 27 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 34, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** The clips code is that of version 33, validated on the unit.
 
 Checked in the emulator:
 
-- IN TIME: no drift against untouched playback, even after 16 tricks in a row, with the arrows pressed and released in several orders, and in reverse playback;
-- FREE: break resumes within one frame of the head;
-- recording with IN TIME: the three keys work as stock;
 - default settings: lift and drop give the same clips as without the pack;
-- CLIPS and OVERDUB DROP: same clips as shift-lifting 29 with the same choices.
+- CLIPS and OVERDUB DROP: same clips as version 33 with the same choices;
+- running alongside tape tricks 1.
 
-Not checked: running alongside other packs that change the tape, and TAPE TRICKS with an external clock.
+Not checked: running alongside other packs that change the tape.
 
 ## Limits
 
-- IN TIME with a loop: up to 64 frames (1.5 ms) are lost each time the loop wraps while a trick is held. This comes from the firmware's own routine.
 - The clips of a SHIFT+LIFT are held in memory. After a restart, a section still in the clipboard drops as a block, as stock.
 - Above 256 clips in the loop, or when the tape has too few free clips left, the drop is also a block, as stock.
 
