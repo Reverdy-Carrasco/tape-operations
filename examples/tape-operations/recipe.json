@@ -1,0 +1,64 @@
+{
+  "name": "tape operations",
+  "version": 32,
+  "interface": 1,
+  "build": "build_r6_tape_operations",
+  "sources": [
+    "examples/tape-operations/clips.s",
+    "examples/tape-operations/clips.cpp",
+    "examples/tape-operations/tricks.s",
+    "examples/tape-operations/tricks.cpp",
+    "examples/tape-operations/tape-operations_card.s",
+    "examples/tape-operations/tape-operations_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null,
+  "card": {
+    "level": 6,
+    "frame": null,
+    "pick": null,
+    "pictures": false,
+    "input": null,
+    "asks": [
+      {
+        "kind": "options",
+        "name": "tape-operations",
+        "changed": null,
+        "open": null,
+        "options": [
+          {
+            "name": "SHIFT+LIFT",
+            "choices": [
+              "CLIPS",
+              "STOCK"
+            ],
+            "first": 0,
+            "category": "packs"
+          },
+          {
+            "name": "OVERDUB DROP",
+            "choices": null,
+            "first": true,
+            "category": "packs"
+          },
+          {
+            "name": "TAPE TRICKS",
+            "choices": [
+              "STOCK",
+              "IN TIME",
+              "FREE"
+            ],
+            "first": 0,
+            "category": "packs"
+          }
+        ]
+      }
+    ]
+  }
+}

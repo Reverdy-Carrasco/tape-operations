@@ -1,0 +1,111 @@
+/* tape operations, les clips : les cinq stubs de shift-lifting v29. Chacun remplace 8 octets qui commencent et finissent sur une limite
+ * d'instruction (le v19 tombait au milieu de l'instruction de 8 octets 0x8f00a99c, d'où l'exception 33).
+ */
+.text
+.align 2
+
+/* 0x8f00b352, CALL.a string_clear dans le lift de toutes les pistes. P5 : la commande. */
+.global op1f_sl_lift
+.type op1f_sl_lift, STT_FUNC
+op1f_sl_lift:
+    [--SP] = RETS;
+    [--SP] = R0;
+    SP += -12;
+    R0 = P5;
+    CALL op1f_sl_capture;
+    SP += 12;
+    R0 = [SP++];
+    RETS = [SP++];
+    P1.H = 0x8c05;
+    P1.L = 0x2744;
+    JUMP (P1);
+.size op1f_sl_lift, .-op1f_sl_lift
+
+/* 0x8f00ad26 : R1 = R2; CALL drop worker; CC = P5 == P4 (DROP de plusieurs pistes). */
+.global op1f_sl_drop_all
+.type op1f_sl_drop_all, STT_FUNC
+op1f_sl_drop_all:
+    R1 = R2;
+    P1.H = op1f_sl_slide;
+    P1.L = op1f_sl_slide;
+    R3 = 0;
+    [P1] = R3;
+    [--SP] = RETS;
+    SP += -24;
+    R3 = [SP + 40];
+    [SP + 12] = R3;
+    R3 = [SP + 44];
+    [SP + 16] = R3;
+    R3 = [SP + 48];
+    [SP + 20] = R3;
+    CALL op1f_sl_drop;
+    SP += 24;
+    RETS = [SP++];
+    CC = P5 == P4;
+    RTS;
+.size op1f_sl_drop_all, .-op1f_sl_drop_all
+
+/* 0x8f00abc6 : CALL drop worker; R0 = B[P5 + 0x40] (Z) (DROP d'une seule piste). */
+.global op1f_sl_drop_one
+.type op1f_sl_drop_one, STT_FUNC
+op1f_sl_drop_one:
+    P1.H = op1f_sl_slide;
+    P1.L = op1f_sl_slide;
+    R3 = B[P5 + 0x40] (Z);              /* pas 0 : la fin d'un slide */
+    [P1] = R3;
+    [--SP] = RETS;
+    SP += -24;
+    R3 = [SP + 40];
+    [SP + 12] = R3;
+    R3 = [SP + 44];
+    [SP + 16] = R3;
+    R3 = [SP + 48];
+    [SP + 20] = R3;
+    CALL op1f_sl_drop;
+    SP += 24;
+    RETS = [SP++];
+    R0 = B[P5 + 0x40] (Z);
+    RTS;
+.size op1f_sl_drop_one, .-op1f_sl_drop_one
+
+/* 0x8f02110e, CALL.a lecture du presse-papiers dans la copie d'un drop. R1 : position en octets. */
+.global op1f_sl_read
+.type op1f_sl_read, STT_FUNC
+op1f_sl_read:
+    P1.H = op1f_sl_offset;
+    P1.L = op1f_sl_offset;
+    R3 = [P1];
+    R1 = R1 + R3;
+    P1.H = 0x8d50;
+    P1.L = 0x0688;
+    JUMP (P1);
+.size op1f_sl_read, .-op1f_sl_read
+
+/* 0x8f020eb6, le même appel dans le mixage (SHIFT+DROP, et notre OVERDUB) : lit, puis fond les bords du son lu.
+ * Le tampon est le quatrième argument, sur la pile. */
+.global op1f_sl_read_mix
+.type op1f_sl_read_mix, STT_FUNC
+op1f_sl_read_mix:
+    [--SP] = RETS;
+    [--SP] = R1;
+    [--SP] = R2;
+    SP += -16;
+    R3 = [SP + 40];
+    [SP + 12] = R3;
+    P1.H = op1f_sl_offset;
+    P1.L = op1f_sl_offset;
+    R3 = [P1];
+    R1 = R1 + R3;
+    P1.H = 0x8d50;
+    P1.L = 0x0688;
+    CALL (P1);
+    R0 = [SP + 40];
+    R1 = [SP + 20];
+    R2 = [SP + 16];
+    CALL op1f_sl_fade;
+    SP += 16;
+    R2 = [SP++];
+    R1 = [SP++];
+    RETS = [SP++];
+    RTS;
+.size op1f_sl_read_mix, .-op1f_sl_read_mix
