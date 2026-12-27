@@ -4,7 +4,7 @@ The pack changes twelve places of the firmware, eight bytes each. The loader che
 
 ## Clips
 
-Unchanged from shift-lifting 29. Source: `clips.cpp`, `clips.s`.
+Same code as shift-lifting 29, with renamed settings that default to stock. Source: `clips.cpp`, `clips.s`.
 
 | Address | What the pack does there |
 |---|---|
@@ -14,7 +14,7 @@ Unchanged from shift-lifting 29. Source: `clips.cpp`, `clips.s`.
 | `0x8f02110e` | In the drop's copy: reads the clipboard at the clip's offset |
 | `0x8f020eb6` | In the drop's mix: the same, and fades the edges of the added sound |
 
-Clip table, fades, undo and `tape.json` stay the firmware's own work. OVERDUB DROP calls the mixing routine behind SHIFT+DROP, once per clip. If the clipboard is no longer the one recorded, the section drops as a block.
+Clip table, fades, undo and `tape.json` stay the firmware's own work. OVERDUB DROP calls the mixing routine behind SHIFT+DROP, once per clip. If the clipboard is no longer the one recorded, the section drops as a block, as stock.
 
 ## Tape tricks
 

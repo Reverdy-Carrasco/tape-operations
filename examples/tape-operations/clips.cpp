@@ -86,9 +86,9 @@ static bool fade_start, fade_end;
 extern "C" void sl_fade(i32* frames, u32 offset, u32 bytes) asm("op1f_sl_fade");
 extern "C" const Op1fCard op1f_card_tape_operations OP1F_NAMED("op1f_card_tape_operations");
 
-// Une réponse négative est une erreur : garder le choix par défaut.
-static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) <= 0; }      // CLIPS, STOCK
-static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, OVERDUB_DROP) != 0; }  // OFF, ON
+// Une réponse négative est une erreur : comme à l'origine, le choix par défaut.
+static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) == 1; }      // STOCK, CLIPS
+static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, OVERDUB_DROP) == 1; }  // OFF, ON
 
 static u32 clipboard_tracks() {
     u32 mask = 0;
