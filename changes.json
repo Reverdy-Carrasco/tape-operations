@@ -1,3 +1,4 @@
 {"changes": [
+  {"version": 35, "date": "2026-12-28", "items": ["With 8 tracks: a section dropped on tracks 5 to 8 keeps its own sound. It goes in as one block, as stock."]},
   {"version": 34, "date": "2026-12-27", "items": ["Break, reverse and chop move to their own pack, tape tricks."]}
 ]}

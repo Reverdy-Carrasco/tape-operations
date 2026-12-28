@@ -21,7 +21,7 @@ op1f_card_tape_operations_level:
 .global op1f_card_tape_operations
 .type op1f_card_tape_operations, STT_OBJECT
 op1f_card_tape_operations:
-    .long 0x44524143, 64, 6, 34
+    .long 0x44524143, 64, 6, 35
     .ascii "tape operations"
     .fill 1, 1, 0
     .long 0

@@ -35,3 +35,5 @@ Every clip comes back in its place. The gaps stay empty: what was recorded under
 ## Good to know
 
 After a restart, a section still in the clipboard drops as one block, as stock.
+
+With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless OVERDUB DROP is ON.

@@ -15,7 +15,8 @@
 //               piste. OFF : il le remplace. Le slide et SHIFT+DROP restent ceux d'origine.
 //
 // Undo, tape.json et fondus restent ceux du firmware. Si le presse-papiers n'est plus celui de notre capture
-// (LIFT simple, slide, son du sampler, redémarrage), le DROP est celui d'origine.
+// (LIFT simple, slide, son du sampler, redémarrage), le DROP est celui d'origine. De même vers les pistes 5 à 8 du pack
+// « 8 tracks ».
 
 #include "build_r6e_card.h"
 
@@ -226,7 +227,9 @@ void sl_drop(const void* record, u32 src, u32 dst, i32 pos, i32 end, i32 mix) {
     }
     const bool overdub = overdub_drop();
     i32 n = 0;
-    if (keep_clips() && is_ours(end - pos))
+    // Pistes 5 à 8 (pack « 8 tracks ») : il fait la copie et le mixage avec son propre code, qui ne passe pas par
+    // sl_offset ; chaque clip recevrait le début du presse-papiers. La section s'y pose donc en un bloc.
+    if (src < TRACKS && dst < TRACKS && keep_clips() && is_ours(end - pos))
         for (i32 k = 0; k < stash_n; ++k) n += (u32)stash[k].w[CH] == src;
     // Chaque clip posé prend un enregistrement, deux s'il coupe un clip en place.
     const i32 free_clips = *(const volatile i32*)(store + FREE_AT);

@@ -6,7 +6,7 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 |---|---|
 | ![TAPE OPERATIONS menu by default: SHIFT+LIFT STOCK, OVERDUB DROP OFF](docs/images/menu-default.png) | ![TAPE OPERATIONS menu with options on: SHIFT+LIFT CLIPS, OVERDUB DROP ON](docs/images/menu-options-on.png) |
 
-*The menu of version 34, captured in the op1emu emulator.*
+*The menu, unchanged since version 34, captured in the op1emu emulator.*
 
 - **SHIFT+LIFT** can keep the clips of the loop: DROP puts each one back in its place.
 - **OVERDUB DROP** can mix what you drop with what is already on the tape.
@@ -32,7 +32,7 @@ With CLIPS:
 - every clip comes back at its exact position, with its gaps;
 - only the clip zones are written: a recording under a gap stays;
 - one SHIFT+LIFT gives as many DROPs as you like, and one undo removes the whole paste;
-- a section taken from a single track can be dropped on another track.
+- a section taken from a single track can be dropped on another track, 1 to 4.
 
 ### OVERDUB DROP
 
@@ -55,19 +55,21 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 34, 27 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 35, 28 December 2026. Validated on a real OP-1 Field** without the 8 tracks pack, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator. The drops on tracks 5 to 8 were tested in the emulator only.
 
 Checked in the emulator:
 
 - default settings: lift and drop give the same clips as without the pack;
 - CLIPS and OVERDUB DROP: same clips as version 33 with the same choices;
-- running alongside tape tricks 1.
+- running alongside tape tricks 1 (version 34);
+- with 8 tracks 29: a section lifted from track 1 and dropped on track 5, with OVERDUB DROP off and on, undo, and track 5 to track 2. On tracks 1 to 4, same clips and sound as version 34.
 
 Not checked: running alongside other packs that change the tape.
 
 ## Limits
 
 - The clips of a SHIFT+LIFT are held in memory. After a restart, a section still in the clipboard drops as a block, as stock.
+- With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless OVERDUB DROP is ON. A clip edge made by a cut inside the section has no fade there and may click.
 - Above 256 clips in the loop, or when the tape has too few free clips left, the drop is also a block, as stock.
 
 ## How it works
