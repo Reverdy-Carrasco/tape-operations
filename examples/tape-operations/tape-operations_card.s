@@ -21,7 +21,7 @@ op1f_card_tape_operations_level:
 .global op1f_card_tape_operations
 .type op1f_card_tape_operations, STT_OBJECT
 op1f_card_tape_operations:
-    .long 0x44524143, 64, 6, 35
+    .long 0x44524143, 64, 6, 37
     .ascii "tape operations"
     .fill 1, 1, 0
     .long 0
@@ -47,12 +47,12 @@ op1f_card_tape_operations_ask_0:
     .long 0
     .long 0
     .long 0
-    .long 2
+    .long 3
     .ascii "SHIFT+LIFT"
     .fill 6, 1, 0
     .long 513
-    .ascii "STOCK"
-    .fill 3, 1, 0
+    .ascii "BLOCKS"
+    .fill 2, 1, 0
     .ascii "CLIPS"
     .fill 3, 1, 0
     .fill 8, 1, 0
@@ -61,16 +61,31 @@ op1f_card_tape_operations_ask_0:
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
-    .ascii "OVERDUB DROP"
-    .fill 4, 1, 0
-    .long 512
+    .ascii "DROP"
+    .fill 12, 1, 0
+    .long 513
+    .ascii "REPLACE"
+    .fill 1, 1, 0
+    .ascii "OVERDUB"
+    .fill 1, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
+    .ascii "SHIFT+DROP"
+    .fill 6, 1, 0
+    .long 513
+    .ascii "OVERDUB"
+    .fill 1, 1, 0
+    .ascii "REPLACE"
+    .fill 1, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
-    .fill 504, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 420, 1, 0
 .size op1f_card_tape_operations_ask_0, .-op1f_card_tape_operations_ask_0

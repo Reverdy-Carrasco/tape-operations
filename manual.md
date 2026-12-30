@@ -1,8 +1,8 @@
 # tape operations
 
-Two options for lifting and dropping on the tape. By default, everything works as stock.
+Three options for lifting and dropping on the tape. By default, everything works as stock.
 
-![The settings: SHIFT+LIFT on CLIPS, OVERDUB DROP on ON](docs/images/menu-settings.png)
+![The settings: SHIFT+LIFT on CLIPS, DROP on OVERDUB, SHIFT+DROP on REPLACE](docs/images/menu-settings.png)
 
 ## Choose the settings
 
@@ -12,7 +12,7 @@ Pick PACKS, then TAPE OPERATIONS. Your choices are kept after a restart.
 
 ## SHIFT+LIFT
 
-**STOCK**: `shift` + `lift` copies the loop as one block per track.
+**BLOCKS** (as stock): `shift` + `lift` copies the loop as one block per track.
 
 **CLIPS**: it also remembers the clips.
 
@@ -24,16 +24,24 @@ Every clip comes back in its place. The gaps stay empty: what was recorded under
 
 > One undo removes the whole paste. Drop as many times as you like.
 
-## OVERDUB DROP
+## DROP
 
-**OFF**: `drop` replaces what is on the tape.
+**REPLACE** (as stock): `drop` replaces what is on the tape.
 
-**ON**: `drop` adds to it. This also works after a plain `lift`.
+**OVERDUB**: `drop` adds to it. This also works after a plain `lift`.
 
-> Volumes are not reduced: two loud sounds can clip.
+## SHIFT+DROP
+
+`shift` + `drop` mixes the lifted tracks into one clip, on the current track.
+
+**OVERDUB** (as stock): that clip is added to what is on the tape.
+
+**REPLACE**: it replaces what is on the tape.
+
+> On OVERDUB, volumes are not reduced: two loud sounds can clip.
 
 ## Good to know
 
 After a restart, a section still in the clipboard drops as one block, as stock.
 
-With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless OVERDUB DROP is ON.
+With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless DROP is on OVERDUB.

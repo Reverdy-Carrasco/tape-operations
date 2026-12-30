@@ -8,11 +8,15 @@
 //   sl_drop     à la place des deux appels du « drop worker » (0x8f00a870) : l'appelle une fois par clip.
 //   sl_offset   décalage, en octets, ajouté à la lecture du presse-papiers (stubs op1f_sl_read, op1f_sl_read_mix).
 //
-// Deux réglages, sur la page du pack dans PACKS (shift + COM, T1) :
+// Trois réglages, sur la page du pack dans PACKS (shift + COM, T1). Le premier choix est celui d'origine :
 //
-//   SHIFT+LIFT    CLIPS : ce qui précède. STOCK : la section se pose en un bloc par piste, comme à l'origine.
-//   OVERDUB DROP  ON : un DROP sur un clip s'y ajoute, avec le mixage de SHIFT+DROP (0x8f020d90) appelé piste par
-//               piste. OFF : il le remplace. Le slide et SHIFT+DROP restent ceux d'origine.
+//   SHIFT+LIFT  BLOCKS : la section se pose en un bloc par piste. CLIPS : ce qui précède.
+//   DROP        REPLACE : le son posé remplace ce qui est sur la bande. OVERDUB : il s'y ajoute, avec le mixage de
+//               SHIFT+DROP (0x8f020d90) appelé piste par piste.
+//   SHIFT+DROP  OVERDUB : les pistes prises, mixées en un clip, s'ajoutent à la bande. REPLACE : la place est d'abord
+//               vidée (make_room), puis le même mixage s'y pose.
+//
+// Le slide reste celui d'origine.
 //
 // Undo, tape.json et fondus restent ceux du firmware. Si le presse-papiers n'est plus celui de notre capture
 // (LIFT simple, slide, son du sampler, redémarrage), le DROP est celui d'origine. De même vers les pistes 5 à 8 du pack
@@ -32,11 +36,13 @@ typedef i32 (*AtFn)(u32 track, i32 position);
 typedef i32 (*AddFn)(void* store, const i32* record);
 typedef void (*KeepEdgeFn)(u32 track, i32 clip, i32 kind);
 typedef void (*MixFn)(const void* params);
+typedef void (*ClearFn)(u32 track, i32 start, i32 end);
 typedef void (*LightFn)(i32 track, i32 start, i32 end, i32 all);
 #define STOCK_CLIP_AT     ((AtFn)0x8d4edfa0u)
 #define STOCK_CLIP_ADD    ((AddFn)0x8d4ee574u)       // fait la place : raccourcit, coupe ou retire ce qui est dessous
 #define STOCK_KEEP_EDGE   ((KeepEdgeFn)0x8f00a120u)  // garde 512 frames d'un bord, comme le fait CUT
 #define STOCK_DROP_MIX    ((MixFn)0x8f020d90u)       // lit la bande, y ajoute le presse-papiers, réécrit
+#define STOCK_CLEAR       ((ClearFn)0x8f01f73cu)     // écrit des zéros ; réserve toute la longueur en mémoire
 #define STOCK_LIGHT       ((LightFn)0x8fc809fcu)
 #define STOCK_LOG         ((LogFn)0x8c053a20u)
 #define STOCK_CLIP_STORE  ((StoreFn)0x8d4ed944u)
@@ -48,7 +54,8 @@ static const char LOG_FILE[] = "op1f/tape-operations.cpp";
 enum { STORE_CLIPS = 512, STASH_MAX = 256, RECORD_WORDS = 7, TRACKS = 4 };
 enum { CH = 0, PAD = 1, START = 5, STOP = 6 };       // mots d'un enregistrement de clip
 enum { FADE_IN = 128, FADE_OUT = 256 };                // ceux du firmware
-enum { SHIFT_LIFT = 0, OVERDUB_DROP = 1 };
+enum { SHIFT_LIFT = 0, DROP = 1, SHIFT_DROP = 2 };       // l'ordre du menu
+enum { CHUNK_FRAMES = 16384 };                          // un bloc de la bande
 enum { BITS_AT = 0x3800, FREE_AT = 0x3840, PAD_FRAMES = 512, CONTENT_TAPE = 1 };
 
 // L'état du presse-papiers du firmware.
@@ -88,8 +95,9 @@ extern "C" void sl_fade(i32* frames, u32 offset, u32 bytes) asm("op1f_sl_fade");
 extern "C" const Op1fCard op1f_card_tape_operations OP1F_NAMED("op1f_card_tape_operations");
 
 // Une réponse négative est une erreur : comme à l'origine, le choix par défaut.
-static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) == 1; }      // STOCK, CLIPS
-static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, OVERDUB_DROP) == 1; }  // OFF, ON
+static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) == 1; }        // BLOCKS, CLIPS
+static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, DROP) == 1; }           // REPLACE, OVERDUB
+static bool replace_mix() { return op1f_option(&op1f_card_tape_operations, SHIFT_DROP) == 1; }      // OVERDUB, REPLACE
 
 static u32 clipboard_tracks() {
     u32 mask = 0;
@@ -219,9 +227,29 @@ static void mix_in(char* store, u32 src, u32 dst, i32 from, i32 to, i32 at, bool
     }
 }
 
+// SHIFT+DROP sur REPLACE : vide [from, to) de dst avant le mixage du firmware. Un clip y est posé d'abord : il retire,
+// raccourcit ou coupe ceux d'en dessous, et le drop worker, qui prend ensuite sa place, fond les deux bords comme pour
+// un DROP simple (sur un clip plus long, le mixage laisse la fin sans fondu : le son y continue, ici non).
+static void make_room(char* store, u32 dst, i32 from, i32 to) {
+    if (to <= from) return;
+    const i32 record[RECORD_WORDS] = { (i32)dst, -1, -1, -1, -1, from, to };
+    if (*(const volatile i32*)(store + FREE_AT) < 4 || STOCK_CLIP_ADD(store, record) < 0) {
+        STOCK_LOG(3, LOG_FILE, 1, "shift + drop: too few free clips, added to the tape");
+        return;
+    }
+    for (i32 at = from; at < to;) {
+        i32 next = (at / CHUNK_FRAMES + 1) * CHUNK_FRAMES;
+        if (next > to) next = to;
+        STOCK_CLEAR(dst, at, next);
+        at = next;
+    }
+    STOCK_LOG(3, LOG_FILE, 1, "shift + drop: track %u cleared in [%d..%d]", dst, from, to);
+}
+
 void sl_drop(const void* record, u32 src, u32 dst, i32 pos, i32 end, i32 mix) {
     char* store = (char*)STOCK_CLIP_STORE();
     if (mix || sl_slide || !store) {
+        if (mix && !sl_slide && store && replace_mix()) make_room(store, dst, pos, end);
         STOCK_DROP_WORKER(record, src, dst, pos, end, mix);
         return;
     }

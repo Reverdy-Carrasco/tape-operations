@@ -1,6 +1,6 @@
 {
   "name": "tape operations",
-  "version": 35,
+  "version": 37,
   "interface": 1,
   "build": "build_r6_tape_operations",
   "sources": [
@@ -33,16 +33,28 @@
           {
             "name": "SHIFT+LIFT",
             "choices": [
-              "STOCK",
+              "BLOCKS",
               "CLIPS"
             ],
             "first": 0,
             "category": "packs"
           },
           {
-            "name": "OVERDUB DROP",
-            "choices": null,
-            "first": false,
+            "name": "DROP",
+            "choices": [
+              "REPLACE",
+              "OVERDUB"
+            ],
+            "first": 0,
+            "category": "packs"
+          },
+          {
+            "name": "SHIFT+DROP",
+            "choices": [
+              "OVERDUB",
+              "REPLACE"
+            ],
+            "first": 0,
             "category": "packs"
           }
         ]

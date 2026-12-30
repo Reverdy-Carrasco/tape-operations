@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "Les cinq places de tape operations v35. Aucun octet du firmware dans ce fichier."
+  "Les cinq places de tape operations v37. Aucun octet du firmware dans ce fichier."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
