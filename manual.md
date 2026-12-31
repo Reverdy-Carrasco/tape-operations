@@ -45,3 +45,5 @@ Every clip comes back in its place. The gaps stay empty: what was recorded under
 After a restart, a section still in the clipboard drops as one block, as stock.
 
 With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless DROP is on OVERDUB.
+
+With the 8 tracks pack, if the loop has sound on any of tracks 5 to 8, SHIFT+LIFT and its DROP work as without this pack, whatever the settings.

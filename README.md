@@ -79,6 +79,7 @@ Not checked: running alongside other packs that change the tape.
 
 - The clips of a SHIFT+LIFT are held in memory. After a restart, a section still in the clipboard drops as a block, as stock.
 - With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless DROP is on OVERDUB. A clip edge made by a cut inside the section has no fade there and may click.
+- With the 8 tracks pack, if the loop has sound on any of tracks 5 to 8, SHIFT+LIFT and its DROP work as without this pack, whatever the settings.
 - Above 256 clips in the loop, or when the tape has too few free clips left, the drop is also a block, as stock.
 
 ## How it works
