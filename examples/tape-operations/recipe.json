@@ -1,11 +1,12 @@
 {
   "name": "tape operations",
-  "version": 37,
+  "version": 38,
   "interface": 1,
   "build": "build_r6_tape_operations",
   "sources": [
     "examples/tape-operations/clips.s",
     "examples/tape-operations/clips.cpp",
+    "examples/tape-operations/mixdown.cpp",
     "examples/tape-operations/tape-operations_card.s",
     "examples/tape-operations/tape-operations_table.s"
   ],
@@ -19,10 +20,10 @@
   "path": null,
   "card": {
     "level": 6,
-    "frame": null,
+    "frame": "tape_operations_frame",
     "pick": null,
     "pictures": false,
-    "input": null,
+    "input": "tape_operations_input",
     "asks": [
       {
         "kind": "options",

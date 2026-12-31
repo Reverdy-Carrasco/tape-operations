@@ -1,6 +1,6 @@
 # tape operations
 
-Three options for lifting and dropping on the tape. By default, everything works as stock.
+Three options for lifting and dropping on the tape, as stock by default. `lift` and `drop` also work on mixdowns.
 
 ![The settings: SHIFT+LIFT on CLIPS, DROP on OVERDUB, SHIFT+DROP on REPLACE](docs/images/menu-settings.png)
 
@@ -40,7 +40,23 @@ Every clip comes back in its place. The gaps stay empty: what was recorded under
 
 > On OVERDUB, volumes are not reduced: two loud sounds can clip.
 
+## Mixdowns
+
+![After lift, on the COM page](docs/images/mixdown-lifted.png)
+
+1. Press `COM` and select MIXDOWN.
+2. Choose the side, then press `lift`. The side stays as it is.
+3. Press `drop` on the tape, or on another side in `COM`.
+
+To use another tape, load it before you press `drop`. With the tape mixdowns pack, each tape has its own sides.
+
+> On a side, `drop` replaces the mixdown there. There is no undo.
+
 ## Good to know
+
+After a restart, a lifted mixdown only drops on the tape.
+
+A mixdown on the tape plays at the speed of that tape.
 
 After a restart, a section still in the clipboard drops as one block, as stock.
 

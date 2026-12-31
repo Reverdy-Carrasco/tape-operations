@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "Les cinq places de tape operations v37. Aucun octet du firmware dans ce fichier."
+  "Les six places de tape operations v38. Aucun octet du firmware dans ce fichier."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -46,6 +46,13 @@
    "sum": "0xf74639c3",
    "group": "tape-operations",
    "name": "Dans le mixage d'un drop : la lecture de la partition du presse-papiers."
+  },
+  {
+   "address": "0x8f00bd5e",
+   "length": 8,
+   "sum": "0x62cd6e2c",
+   "group": "tape-operations",
+   "name": "Dans la boucle des éditions : la limite des codes de demande."
   }
  ],
  "image": [],
@@ -84,6 +91,12 @@
      "form": "call",
      "target": "op1f_sl_read_mix",
      "does": "Lit au decalage du clip et fond les bords du son ajoute."
+    },
+    {
+     "address": "0x8f00bd5e",
+     "form": "jump",
+     "target": "op1f_mix_job",
+     "does": "Reconnait nos deux demandes : LIFT et DROP d'un mixdown."
     }
    ]
   }

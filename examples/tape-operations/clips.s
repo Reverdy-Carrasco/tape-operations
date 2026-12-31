@@ -21,7 +21,7 @@ op1f_sl_lift:
     JUMP (P1);
 .size op1f_sl_lift, .-op1f_sl_lift
 
-/* 0x8f00ad26 : R1 = R2; CALL drop worker; CC = P5 == P4 (DROP de plusieurs pistes). */
+/* 0x8f00ad26 : l'appel du drop worker et le test de fin de boucle (DROP de plusieurs pistes). */
 .global op1f_sl_drop_all
 .type op1f_sl_drop_all, STT_FUNC
 op1f_sl_drop_all:
@@ -109,3 +109,29 @@ op1f_sl_read_mix:
     RETS = [SP++];
     RTS;
 .size op1f_sl_read_mix, .-op1f_sl_read_mix
+
+/* 0x8f00bd5e, dans la boucle des éditions : le test qui écarte les codes de demande inconnus (12 et plus).
+ * R0 : le code de la demande. P5 et R6 : la file. Un code du firmware continue à 0x8f00bd66, avec P1 = R0. */
+.global op1f_mix_job
+.type op1f_mix_job, STT_FUNC
+op1f_mix_job:
+    R1 = 0xc;
+    CC = R0 < R1 (IU);
+    IF !CC JUMP .Lother;
+    P1 = R0;
+    P2.H = 0x8f00;
+    P2.L = 0xbd66;
+    JUMP (P2);
+.Lother:
+    CALL op1f_mix_step;
+    CC = R0 == 1;
+    IF !CC JUMP .Lstays;
+    R0 = R6;                             /* fini : la demande sort de la file, comme après celles du firmware */
+    P1.H = 0x8f00;
+    P1.L = 0x9794;
+    CALL (P1);
+.Lstays:
+    P1.H = 0x8f00;
+    P1.L = 0xbdd2;
+    JUMP (P1);
+.size op1f_mix_job, .-op1f_mix_job

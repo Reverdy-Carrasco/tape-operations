@@ -23,6 +23,7 @@
 // « 8 tracks ».
 
 #include "build_r6e_card.h"
+#include "mixdown.h"
 
 typedef int i32;
 typedef unsigned int u32;
@@ -98,6 +99,8 @@ extern "C" const Op1fCard op1f_card_tape_operations OP1F_NAMED("op1f_card_tape_o
 static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) == 1; }        // BLOCKS, CLIPS
 static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, DROP) == 1; }           // REPLACE, OVERDUB
 static bool replace_mix() { return op1f_option(&op1f_card_tape_operations, SHIFT_DROP) == 1; }      // OVERDUB, REPLACE
+
+void sl_forget() { stash_n = 0; }
 
 static u32 clipboard_tracks() {
     u32 mask = 0;
