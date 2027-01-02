@@ -1,19 +1,31 @@
 {
   "name": "tape operations",
-  "version": 38,
+  "version": 43,
   "interface": 1,
   "build": "build_r6_tape_operations",
   "sources": [
     "examples/tape-operations/clips.s",
     "examples/tape-operations/clips.cpp",
+    "examples/tape-operations/prompt.cpp",
     "examples/tape-operations/mixdown.cpp",
+    "examples/tape-operations/tapes.cpp",
+    "examples/tape-operations/tape-operations_pictures.s",
     "examples/tape-operations/tape-operations_card.s",
     "examples/tape-operations/tape-operations_table.s"
   ],
   "works_with": [],
   "serves": [],
   "exports": [],
-  "pictures": [],
+  "pictures": [
+    {
+      "name": "tape_ops_popup.svg",
+      "file": "examples/tape-operations/popup.svg.make"
+    },
+    {
+      "name": "tape_ops_ask.svg",
+      "file": "examples/tape-operations/ask.svg.make"
+    }
+  ],
   "marks": [],
   "named": true,
   "sum": true,
@@ -22,44 +34,8 @@
     "level": 6,
     "frame": "tape_operations_frame",
     "pick": null,
-    "pictures": false,
+    "pictures": true,
     "input": "tape_operations_input",
-    "asks": [
-      {
-        "kind": "options",
-        "name": "tape-operations",
-        "changed": null,
-        "open": null,
-        "options": [
-          {
-            "name": "SHIFT+LIFT",
-            "choices": [
-              "BLOCKS",
-              "CLIPS"
-            ],
-            "first": 0,
-            "category": "packs"
-          },
-          {
-            "name": "DROP",
-            "choices": [
-              "REPLACE",
-              "OVERDUB"
-            ],
-            "first": 0,
-            "category": "packs"
-          },
-          {
-            "name": "SHIFT+DROP",
-            "choices": [
-              "OVERDUB",
-              "REPLACE"
-            ],
-            "first": 0,
-            "category": "packs"
-          }
-        ]
-      }
-    ]
+    "asks": []
   }
 }

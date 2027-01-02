@@ -1,4 +1,9 @@
 {"changes": [
+  {"version": 43, "date": "2027-01-02", "items": ["DROP or SHIFT+DROP over clips now asks: T1 OVERWRITE or T2 OVERDUB. On an empty place, the drop is made at once.", "The drop goes where the tape was when you pressed DROP. T3, T4 or DROP again cancels.", "SHIFT+LIFT always keeps the clips and their gaps. The three settings are gone."]},
+  {"version": 42, "date": "2027-01-02", "items": ["LIFT and DROP of a tape know the type MIXTAPE. A tape with sound or clips on tracks 3 and 4 does not go there."]},
+  {"version": 41, "date": "2027-01-01", "items": ["Fixed: a cloned or dropped tape keeps its track levels and pans. In stock, they go back to full and centre."]},
+  {"version": 40, "date": "2027-01-01", "items": ["In the tape list, LIFT and refused DROPs show the unit's own notice, and the copy window says DROPPING."]},
+  {"version": 39, "date": "2027-01-01", "items": ["In the tape list, LIFT takes a tape and DROP copies it to the tape type shown: studio, vintage, porta, disk mini, and the types of our tape packs.", "A tape cannot go to a type that lasts less time."]},
   {"version": 38, "date": "2027-01-01", "items": ["On the COM page, LIFT copies a mixdown. DROP puts it on the tape, on the other side or on another tape's side.", "Dropping on a side replaces its mixdown, without undo."]},
   {"version": 37, "date": "2026-12-30", "items": ["New setting SHIFT+DROP: on REPLACE, the mixed tracks replace what is on the tape.", "Clearer menu: SHIFT+LIFT is BLOCKS or CLIPS, DROP is REPLACE or OVERDUB. If OVERDUB DROP was on, set DROP to OVERDUB again."]},
   {"version": 35, "date": "2026-12-28", "items": ["With 8 tracks: a section dropped on tracks 5 to 8 keeps its own sound. It goes in as one block, as stock."]},

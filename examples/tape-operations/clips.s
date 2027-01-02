@@ -111,14 +111,19 @@ op1f_sl_read_mix:
 .size op1f_sl_read_mix, .-op1f_sl_read_mix
 
 /* 0x8f00bd5e, dans la boucle des éditions : le test qui écarte les codes de demande inconnus (12 et plus).
- * R0 : le code de la demande. P5 et R6 : la file. Un code du firmware continue à 0x8f00bd66, avec P1 = R0. */
+ * R0 : le code de la demande. R7 : la demande. P5 et R6 : la file. Un code du firmware continue à 0x8f00bd66, avec P1 = R0. */
 .global op1f_mix_job
 .type op1f_mix_job, STT_FUNC
 op1f_mix_job:
     R1 = 0xc;
     CC = R0 < R1 (IU);
     IF !CC JUMP .Lother;
-    P1 = R0;
+    R0 = R7;                             /* la demande : 1, elle sort de la file sans être faite (une question est posée) */
+    CALL op1f_ask_drop;
+    CC = R0 == 1;
+    IF CC JUMP .Lleaves;
+    P1 = R7;
+    P1 = [P1];
     P2.H = 0x8f00;
     P2.L = 0xbd66;
     JUMP (P2);
@@ -126,6 +131,7 @@ op1f_mix_job:
     CALL op1f_mix_step;
     CC = R0 == 1;
     IF !CC JUMP .Lstays;
+.Lleaves:
     R0 = R6;                             /* fini : la demande sort de la file, comme après celles du firmware */
     P1.H = 0x8f00;
     P1.L = 0x9794;
@@ -135,3 +141,17 @@ op1f_mix_job:
     P1.L = 0xbdd2;
     JUMP (P1);
 .size op1f_mix_job, .-op1f_mix_job
+
+/* 0x8c0c36ee, à la fin du chargement d'une cassette neuve ou copiée, les niveaux d'usine déjà posés. R7 : son document.
+ * L'appel du firmware est refait par op1f_copied_levels ; puis le cadre est rendu, et la fonction finit chez elle. */
+.global op1f_copied
+.type op1f_copied, STT_FUNC
+op1f_copied:
+    R0 = R7;
+    CALL op1f_copied_levels;
+    P1.H = 0x8c0c;
+    P1.L = 0x36f6;
+    SP += 24;
+    (R7:4, P5:5) = [SP++];
+    JUMP (P1);
+.size op1f_copied, .-op1f_copied

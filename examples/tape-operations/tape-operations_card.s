@@ -21,71 +21,15 @@ op1f_card_tape_operations_level:
 .global op1f_card_tape_operations
 .type op1f_card_tape_operations, STT_OBJECT
 op1f_card_tape_operations:
-    .long 0x44524143, 64, 6, 38
+    .long 0x44524143, 64, 6, 43
     .ascii "tape operations"
     .fill 1, 1, 0
     .long tape_operations_frame
-    .long 0
+    .long op1f_art_tape_operations
     .long 0
     .long tape_operations_input
     .long 0
     .long 0
-    .long op1f_card_tape_operations_asks
-    .long 1
+    .long 0
+    .long 0
 .size op1f_card_tape_operations, .-op1f_card_tape_operations
-.global op1f_card_tape_operations_asks
-.type op1f_card_tape_operations_asks, STT_OBJECT
-op1f_card_tape_operations_asks:
-    .long 10, 708, op1f_card_tape_operations_ask_0
-.size op1f_card_tape_operations_asks, .-op1f_card_tape_operations_asks
-.global op1f_card_tape_operations_ask_0
-.type op1f_card_tape_operations_ask_0, STT_OBJECT
-op1f_card_tape_operations_ask_0:
-    .long 708
-    .ascii "tape-operations"
-    .fill 1, 1, 0
-    .long 0
-    .long 0
-    .long 0
-    .long 3
-    .ascii "SHIFT+LIFT"
-    .fill 6, 1, 0
-    .long 513
-    .ascii "BLOCKS"
-    .fill 2, 1, 0
-    .ascii "CLIPS"
-    .fill 3, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .ascii "DROP"
-    .fill 12, 1, 0
-    .long 513
-    .ascii "REPLACE"
-    .fill 1, 1, 0
-    .ascii "OVERDUB"
-    .fill 1, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .ascii "SHIFT+DROP"
-    .fill 6, 1, 0
-    .long 513
-    .ascii "OVERDUB"
-    .fill 1, 1, 0
-    .ascii "REPLACE"
-    .fill 1, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 420, 1, 0
-.size op1f_card_tape_operations_ask_0, .-op1f_card_tape_operations_ask_0

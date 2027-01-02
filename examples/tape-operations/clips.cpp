@@ -8,13 +8,10 @@
 //   sl_drop     à la place des deux appels du « drop worker » (0x8f00a870) : l'appelle une fois par clip.
 //   sl_offset   décalage, en octets, ajouté à la lecture du presse-papiers (stubs op1f_sl_read, op1f_sl_read_mix).
 //
-// Trois réglages, sur la page du pack dans PACKS (shift + COM, T1). Le premier choix est celui d'origine :
+// Aucun réglage. Ce qui se pose sur une place vide se pose tout de suite. Par-dessus un clip, une fenêtre demande (prompt.cpp) :
 //
-//   SHIFT+LIFT  BLOCKS : la section se pose en un bloc par piste. CLIPS : ce qui précède.
-//   DROP        REPLACE : le son posé remplace ce qui est sur la bande. OVERDUB : il s'y ajoute, avec le mixage de
-//               SHIFT+DROP (0x8f020d90) appelé piste par piste.
-//   SHIFT+DROP  OVERDUB : les pistes prises, mixées en un clip, s'ajoutent à la bande. REPLACE : la place est d'abord
-//               vidée (make_room), puis le même mixage s'y pose.
+//   OVERWRITE  le son posé remplace ce qui est sur la bande. Pour SHIFT+DROP, la place est d'abord vidée (make_room).
+//   OVERDUB    il s'y ajoute, avec le mixage de SHIFT+DROP (0x8f020d90) ; pour DROP, appelé piste par piste.
 //
 // Le slide reste celui d'origine.
 //
@@ -24,6 +21,7 @@
 
 #include "build_r6e_card.h"
 #include "mixdown.h"
+#include "prompt.h"
 
 typedef int i32;
 typedef unsigned int u32;
@@ -55,7 +53,6 @@ static const char LOG_FILE[] = "op1f/tape-operations.cpp";
 enum { STORE_CLIPS = 512, STASH_MAX = 256, RECORD_WORDS = 7, TRACKS = 4 };
 enum { CH = 0, PAD = 1, START = 5, STOP = 6 };       // mots d'un enregistrement de clip
 enum { FADE_IN = 128, FADE_OUT = 256 };                // ceux du firmware
-enum { SHIFT_LIFT = 0, DROP = 1, SHIFT_DROP = 2 };       // l'ordre du menu
 enum { CHUNK_FRAMES = 16384 };                          // un bloc de la bande
 enum { BITS_AT = 0x3800, FREE_AT = 0x3840, PAD_FRAMES = 512, CONTENT_TAPE = 1 };
 
@@ -93,12 +90,10 @@ static i32 fade_frames;                              // longueur du son ajouté 
 static bool fade_start, fade_end;
 
 extern "C" void sl_fade(i32* frames, u32 offset, u32 bytes) asm("op1f_sl_fade");
-extern "C" const Op1fCard op1f_card_tape_operations OP1F_NAMED("op1f_card_tape_operations");
 
-// Une réponse négative est une erreur : comme à l'origine, le choix par défaut.
-static bool keep_clips() { return op1f_option(&op1f_card_tape_operations, SHIFT_LIFT) == 1; }        // BLOCKS, CLIPS
-static bool overdub_drop() { return op1f_option(&op1f_card_tape_operations, DROP) == 1; }           // REPLACE, OVERDUB
-static bool replace_mix() { return op1f_option(&op1f_card_tape_operations, SHIFT_DROP) == 1; }      // OVERDUB, REPLACE
+// Sans question posée (rien dessous, ou la demande d'un autre pack) : DROP remplace, SHIFT+DROP ajoute, comme à l'origine.
+static bool overdub_drop() { return prompt_choice() == OVERDUB; }
+static bool replace_mix() { return prompt_choice() == OVERWRITE; }
 
 void sl_forget() { stash_n = 0; }
 
@@ -121,7 +116,6 @@ static bool is_ours(i32 length) {
 // command : +0x14 début, +0x18 fin de la section.
 void sl_capture(const i32* command) {
     const i32 from = command[5], to = command[6];
-    const bool keep = keep_clips();
     stash_n = 0;
     const i32* store = (const i32*)STOCK_CLIP_STORE();
     if (!store || to <= from) return;
@@ -141,7 +135,7 @@ void sl_capture(const i32* command) {
         }
         // Le firmware ne le fait que pour le clip au début de la section : sans cela, les bords des autres
         // clips seraient copiés déjà fondus, puis fondus une seconde fois au drop.
-        if (keep && c.w[STOP] - c.w[START] >= PAD_FRAMES) {
+        if (c.w[STOP] - c.w[START] >= PAD_FRAMES) {
             if (c.w[PAD] >= 0) STOCK_PUT_BACK((u32)c.w[CH], id, 0);
             if (c.w[PAD + 1] >= 0) STOCK_PUT_BACK((u32)c.w[CH], id, 1);
         }
@@ -249,6 +243,44 @@ static void make_room(char* store, u32 dst, i32 from, i32 to) {
     STOCK_LOG(3, LOG_FILE, 1, "shift + drop: track %u cleared in [%d..%d]", dst, from, to);
 }
 
+// Combien de clips notés sont à poser depuis src ; 0 : la section se pose en un bloc.
+static i32 clips_from(const char* store, u32 src, u32 dst, i32 length) {
+    // Pistes 5 à 8 (pack « 8 tracks ») : il fait la copie et le mixage avec son propre code, qui ne passe pas par
+    // sl_offset ; chaque clip recevrait le début du presse-papiers. La section s'y pose donc en un bloc.
+    if (src >= TRACKS || dst >= TRACKS || !is_ours(length)) return 0;
+    i32 n = 0;
+    for (i32 k = 0; k < stash_n; ++k) n += (u32)stash[k].w[CH] == src;
+    // Chaque clip posé prend un enregistrement, deux s'il coupe un clip en place.
+    const i32 free_clips = *(const volatile i32*)(store + FREE_AT);
+    if (n && free_clips < 2 * n + 2) {
+        STOCK_LOG(3, LOG_FILE, 1, "drop: %d free clips for %d, dropped as a block", free_clips, n);
+        return 0;
+    }
+    return n;
+}
+
+// Pour la question seulement. Deux bords qui se chevauchent de moins de NEAR frames (6 ms) ne comptent pas.
+static bool over(const char* store, u32 track, i32 from, i32 to) {
+    enum { NEAR = 256 };
+    const volatile u16* bits = (const volatile u16*)(store + BITS_AT);
+    for (i32 id = 0; id < STORE_CLIPS; ++id) {
+        if (!(bits[id >> 4] & (1u << (id & 15)))) continue;
+        const volatile i32* r = (const volatile i32*)store + id * RECORD_WORDS;
+        if ((u32)r[CH] != track) continue;
+        const i32 a = r[START], b = r[STOP], near = to - from > 2 * NEAR && b - a > 2 * NEAR ? NEAR : 0;
+        if (a < to - near && b > from + near) return true;
+    }
+    return false;
+}
+bool sl_covers(u32 src, u32 dst, i32 pos, i32 end, bool whole) {
+    const char* store = (const char*)STOCK_CLIP_STORE();
+    if (!store) return false;
+    if (whole || !clips_from(store, src, dst, end - pos)) return over(store, dst, pos, end);
+    for (i32 k = 0; k < stash_n; ++k)
+        if ((u32)stash[k].w[CH] == src && over(store, dst, pos + stash[k].w[START], pos + stash[k].w[STOP])) return true;
+    return false;
+}
+
 void sl_drop(const void* record, u32 src, u32 dst, i32 pos, i32 end, i32 mix) {
     char* store = (char*)STOCK_CLIP_STORE();
     if (mix || sl_slide || !store) {
@@ -257,17 +289,7 @@ void sl_drop(const void* record, u32 src, u32 dst, i32 pos, i32 end, i32 mix) {
         return;
     }
     const bool overdub = overdub_drop();
-    i32 n = 0;
-    // Pistes 5 à 8 (pack « 8 tracks ») : il fait la copie et le mixage avec son propre code, qui ne passe pas par
-    // sl_offset ; chaque clip recevrait le début du presse-papiers. La section s'y pose donc en un bloc.
-    if (src < TRACKS && dst < TRACKS && keep_clips() && is_ours(end - pos))
-        for (i32 k = 0; k < stash_n; ++k) n += (u32)stash[k].w[CH] == src;
-    // Chaque clip posé prend un enregistrement, deux s'il coupe un clip en place.
-    const i32 free_clips = *(const volatile i32*)(store + FREE_AT);
-    if (n && free_clips < 2 * n + 2) {
-        STOCK_LOG(3, LOG_FILE, 1, "drop: %d free clips for %d, dropped as a block", free_clips, n);
-        n = 0;
-    }
+    const i32 n = clips_from(store, src, dst, end - pos);
     i32 mixed = 0;
     if (!n) {
         if (overdub && on_a_clip(store, dst, pos, end)) {

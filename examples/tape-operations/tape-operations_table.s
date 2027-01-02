@@ -16,6 +16,7 @@ op1f_boot_table:
     .long 0x00000012, 0x8f02110e, op1f_sl_read, 0xf74639c3, 0    /* Lit au decalage du clip. */
     .long 0x00000012, 0x8f020eb6, op1f_sl_read_mix, 0xf74639c3, 0    /* Lit au decalage du clip et fond les bords du son ajoute. */
     .long 0x00000014, 0x8f00bd5e, op1f_mix_job, 0x62cd6e2c, 0    /* Reconnait nos deux demandes : LIFT et DROP d'un mixdown. */
+    .long 0x00000014, 0x8c0c36ee, op1f_copied, 0x76e3cae9, 0    /* Rend à une cassette copiée les volumes et panoramiques de son document, puis finit la fonction. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

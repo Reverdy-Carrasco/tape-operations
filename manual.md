@@ -1,20 +1,8 @@
 # tape operations
 
-Three options for lifting and dropping on the tape, as stock by default. `lift` and `drop` also work on mixdowns.
+`lift` and `drop` keep your clips, and ask before they cover others. They also work on mixdowns and on whole tapes.
 
-![The settings: SHIFT+LIFT on CLIPS, DROP on OVERDUB, SHIFT+DROP on REPLACE](docs/images/menu-settings.png)
-
-## Choose the settings
-
-`shift` + `COM` then `T1`
-
-Pick PACKS, then TAPE OPERATIONS. Your choices are kept after a restart.
-
-## SHIFT+LIFT
-
-**BLOCKS** (as stock): `shift` + `lift` copies the loop as one block per track.
-
-**CLIPS**: it also remembers the clips.
+## Lift a section
 
 1. Set the loop around the section.
 2. Press `shift` + `lift`.
@@ -24,19 +12,19 @@ Every clip comes back in its place. The gaps stay empty: what was recorded under
 
 > One undo removes the whole paste. Drop as many times as you like.
 
-## DROP
+## Drop over clips
 
-**REPLACE** (as stock): `drop` replaces what is on the tape.
+![Drop on clips: 1 overwrite, 2 overdub](docs/images/drop-prompt.png)
 
-**OVERDUB**: `drop` adds to it. This also works after a plain `lift`.
+When `drop` or `shift` + `drop` would cover a clip, choose:
 
-## SHIFT+DROP
+`T1` **OVERWRITE** replaces what is on the tape.
 
-`shift` + `drop` mixes the lifted tracks into one clip, on the current track.
+`T2` **OVERDUB** adds to it.
 
-**OVERDUB** (as stock): that clip is added to what is on the tape.
+The drop goes where the tape was when you pressed `drop`, even if it plays on. On an empty place, there is no question.
 
-**REPLACE**: it replaces what is on the tape.
+To cancel, press `T3`, `T4` or `drop` again.
 
 > On OVERDUB, volumes are not reduced: two loud sounds can clip.
 
@@ -52,7 +40,21 @@ To use another tape, load it before you press `drop`. With the tape mixdowns pac
 
 > On a side, `drop` replaces the mixdown there. There is no undo.
 
+## Tapes
+
+![After lift, in the tape list](docs/images/tape-lifted.png)
+
+1. Press `shift` + `tape`, highlight a tape and press `lift`.
+2. Turn the blue encoder to another type.
+3. Press `drop`. A copy is made in that type and loaded. The lifted tape stays as it is.
+
+> A tape cannot go to a type that lasts less time. TOO SHORT appears.
+
+NO ROOM: delete a tape first. 8 TRACKS: the tape has sound on tracks 5 to 8.
+
 ## Good to know
+
+A cloned tape keeps its track levels and pans. In stock, they go back to full and centre.
 
 After a restart, a lifted mixdown only drops on the tape.
 
@@ -60,6 +62,6 @@ A mixdown on the tape plays at the speed of that tape.
 
 After a restart, a section still in the clipboard drops as one block, as stock.
 
-With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless DROP is on OVERDUB.
+With the 8 tracks pack, tracks 5 to 8 take the section as one block, as stock: its gaps erase what is under them, unless you answer OVERDUB.
 
-With the 8 tracks pack, if the loop has sound on any of tracks 5 to 8, SHIFT+LIFT and its DROP work as without this pack, whatever the settings.
+With the 8 tracks pack, if the loop has sound on any of tracks 5 to 8, SHIFT+LIFT takes one block per track, as stock.

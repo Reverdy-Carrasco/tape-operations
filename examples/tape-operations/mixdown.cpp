@@ -20,6 +20,8 @@
 
 #include "build_r6e_card.h"
 #include "mixdown.h"
+#include "tapes.h"
+#include "prompt.h"
 
 typedef int i32;
 typedef unsigned int u32;
@@ -230,6 +232,8 @@ u32 mix_step(u32 code) {
 // Le thread des touches, avant la page COM.
 extern "C" int tape_operations_input(const Op1fInput* e) OP1F_NAMED("tape_operations_input");
 int tape_operations_input(const Op1fInput* e) {
+    if (prompt_input(e)) return 1;                             // la question d'un DROP
+    if (tapes_input(e)) return 1;                              // la liste des cassettes
     if (e->what != (unsigned)OP1F_DOWN && e->what != (unsigned)OP1F_DOWN_SHIFT) return 0;
     if (e->thread != (unsigned)OP1F_KEY_THREAD || (e->screen != (unsigned)OUTPUT_SCREEN && e->screen != (unsigned)COM_SCREEN)) return 0;
     const u32 key = e->key;
@@ -250,6 +254,8 @@ int tape_operations_input(const Op1fInput* e) {
 // L'écran : sous MIXDOWN, ce qui se fait, et un trait qui avance.
 extern "C" void tape_operations_frame(const Op1fFrame* now) OP1F_NAMED("tape_operations_frame");
 void tape_operations_frame(const Op1fFrame* now) {
+    prompt_frame(now);
+    tapes_frame(now);
     static u32 seen, since;
     static const char* const WORDS[] = { "", "LIFTING", "DROPPING", "LIFTED", "DROPPED", "TOO LONG", "EMPTY", "NO MIXDOWN", "NOT DONE" };
     const u32 is = word, what = is >> 24;
